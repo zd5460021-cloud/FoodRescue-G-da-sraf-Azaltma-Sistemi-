@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user (customer or business operator) in the FoodRescue platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "role": { "type": "string", "enum": ["customer", "business"] }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "A rescue food bag offered by an eatery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "discount": { "type": "integer" },
+        "category": { "type": "string" },
+        "store": { "type": "string" },
+        "distance": { "type": "number" },
+        "time": { "type": "string" },
+        "stock": { "type": "integer" },
+        "co2Saved": { "type": "number" },
+        "isFlash": { "type": "boolean" },
+        "flashTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "store", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "An order created when a user reserves a food package.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageName": { "type": "string" },
+        "store": { "type": "string" },
+        "price": { "type": "number" },
+        "co2Saved": { "type": "number" },
+        "pickupTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "qrCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "packageId", "packageName", "price", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction ledger for the business accounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "name": { "type": "string" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "name", "amount"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Help messages sent directly to the support team.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "message"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection."
+    },
+    "/packages/{packageId}": {
+      "schema": "Package",
+      "description": "Active surplus food list offered by restaurants."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Reservations created by customers."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Sales ledger of local business transactions."
+    },
+    "/supportMessages/{messageId}": {
+      "schema": "SupportMessage",
+      "description": "Support request messages."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FoodRescue AI",
+  "description": "Yapay zeka destekli, gıda israfını önleyen akıllı kurtarma platformu ve mobil uygulaması.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
